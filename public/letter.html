@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的信件</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* 通用样式 */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 100vh;
+    color: #333;
+}
+
+/* 容器布局 */
+.container {
+    display: flex;
+    width: 100%;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    width: 30%;
+    background-color: #d1e9ff;
+    border-right: 1px solid #c5e8ff;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    margin: 0 0 10px;
+    color: #555;
+}
+
+.search-box {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #d0dfff;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.mail-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    max-height: calc(100vh - 120px);
+}
+
+.mail-item {
+    padding: 10px;
+    border-bottom: 1px solid #e3edff;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.mail-item:hover {
+    background-color: #f1f0f0;
+}
+
+.mail-item h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.mail-item .date {
+    font-size: 12px;
+    color: #999;
+}
+
+/* 内容区域样式 */
+.content {
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.content h2 {
+    margin: 0 0 10px;
+    color: #555;
+}
+
+.mail-content {
+    background-color: #a4bfff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mail-content h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.mail-content .date {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 20px;
+}
+
+.mail-content .body {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.mail-content .placeholder {
+    color: #999;
+    font-size: 16px;
+    text-align: center;
+    margin: 20px 0;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>我的日记</h2>
+            <input type="text" placeholder="搜索信件..." class="search-box" id="searchBox">
+            <ul class="mail-list" id="mailList">
+                <!-- 信件列表将通过 JavaScript 动态生成 -->
+            </ul>
+        </aside>
+        <main class="content">
+            <h2>信件内容</h2>
+            <div class="mail-content" id="mailContent">
+                <p class="placeholder">请选择一封信件查看内容！</p>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // 模拟信件数据
+const mails = [
+    {
+        id: 1,
+        title: "他来了",
+        date: "2025-05-01",
+        body: "这是信件1的内容。用户可以在这里查看信的完整内容。"
+    },
+    {
+        id: 2,
+        title: "我想买那条裙子",
+        date: "2025-05-05",
+        body: "这是信件2的内容。欢迎查看信件详情！"
+    },
+    {
+        id: 3,
+        title: "明明是她欺负我的",
+        date: "2025-05-07",
+        body: "这是信件3的内容。感谢您的使用！"
+    }
+];
+
+// 获取 DOM 元素
+const mailList = document.getElementById("mailList");
+const mailContent = document.getElementById("mailContent");
+const searchBox = document.getElementById("searchBox");
+
+// 渲染信件列表
+function renderMailList(filter = "") {
+    mailList.innerHTML = ""; // 清空列表
+    const filteredMails = mails.filter(mail =>
+        mail.title.includes(filter) || mail.body.includes(filter)
+    );
+
+    if (filteredMails.length === 0) {
+        mailList.innerHTML = "<p class='placeholder'>没有找到相关信件。</p>";
+        return;
+    }
+
+    filteredMails.forEach(mail => {
+        const listItem = document.createElement("li");
+        listItem.className = "mail-item";
+        listItem.innerHTML = `
+            <h3>${mail.title}</h3>
+            <p class="date">${mail.date}</p>
+        `;
+        listItem.addEventListener("click", () => renderMailContent(mail));
+        mailList.appendChild(listItem);
+    });
+}
+
+// 渲染信件详情
+function renderMailContent(mail) {
+    mailContent.innerHTML = `
+        <h3>${mail.title}</h3>
+        <p class="date">${mail.date}</p>
+        <p class="body">${mail.body}</p>
+    `;
+}
+
+// 搜索框事件监听
+searchBox.addEventListener("input", event => {
+    const filter = event.target.value.trim();
+    renderMailList(filter);
+});
+
+// 初始化页面
+renderMailList();
+    </script>
+</body>
+</html>

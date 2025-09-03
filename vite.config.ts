@@ -15,7 +15,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:9999', // 目标服务器地址
+        target: 'http://localhost:80', // 目标服务器地址
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
       },

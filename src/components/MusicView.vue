@@ -203,8 +203,8 @@ watch(currentTime, (newTime) => {
 }
 
 .music-cover img {
-  width: 4em;
-  height: 4em;
+  width: 6em;
+  height: 6em;
   border-radius: 1em;
   margin-right: 1em;
 }
@@ -214,7 +214,7 @@ watch(currentTime, (newTime) => {
 }
 
 .music-title {
-  font-size: 1.1em;
+  font-size: 1.2em;
   font-weight: bold;
   margin-bottom: 0.2em;
   color: white;

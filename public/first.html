@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Find Your Furry Friend</title>
+  <style>
+    /* 通用样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fdf5e6;
+      /* 浅米色类似页面背景色 */
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+    }
+
+    .logo {
+      height: 50px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+      background-color: rgb(221, 239, 255);
+      padding: 10px 20px;
+      border-radius: 20px;
+
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 50px 0;
+    }
+
+    .paw-background {
+      width: 100%;
+      max-width: 600px;
+      z-index: -1;
+    }
+
+    .flowers-image {
+      width: 100px;
+      height: 100px;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 40%;
+    }
+
+    .flowers-image:nth-child(2) {
+      left: 15%;
+    }
+
+    .flowers-image:nth-child(3) {
+      left: 35%;
+      top: 25%;
+    }
+
+    .flowers-image:nth-child(4) {
+      left: 55%;
+      top: 25%;
+    }
+
+    .flowers-image:nth-child(5) {
+      left: 75%;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      position: relative;
+      top: 150px;
+      font-size: 50px;
+      background: radial-gradient(circle, #83b3f7, #fabeff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      position: relative;
+      top: 20px;
+    }
+
+    h3 {
+      position: relative;
+      top: 30px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #ffddbe;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      top: 250px;
+      font-size: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .paw-footer {
+      height: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="logo.png" alt="Logo" class="logo">
+    <nav>
+      <ul>
+        <li><a href="http://localhost:5173/">Home</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <img src="" alt="" class="paw-background">
+      <img src="img/flowers1.jpg" alt="flowers 1" class="flowers-image">
+      <img src="img/flowers2.jpg" alt="flowers2" class="flowers-image">
+      <img src="img/flowers3.jpg" alt="flowers3" class="flowers-image">
+      <img src="img/flowers4.jpg" alt="flowers4" class="flowers-image">
+      <h1>Flowers Along the Journey</h1>
+      <h2>Believe you are lucky</h2>
+      <button onclick="window.location.href='http://localhost:5173/'">Come in</button>
+    </div>
+  </main>
+  <footer>
+    <h3>we all will help you</h3>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
+
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>上海东方明珠区域环视</title>
+    <style>
+      html,
+      body,
+      #map {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .demo-title {
+        position: absolute;
+        top: 25px;
+        left: 25px;
+        z-index: 1;
+      }
+
+      h1 {
+        font-size: 18px;
+        margin: 0;
+        color: rgb(180, 180, 190);
+      }
+
+      h3 {
+        font-size: 12px;
+        font-weight: normal;
+        margin-top: 5px;
+        color: rgb(150, 150, 150);
+      }
+
+      .start-btn {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        padding: 0 18px;
+        height: 30px;
+        background-color: #1a66ff;
+        border-radius: 5px;
+        z-index: 1;
+        cursor: pointer;
+      }
+
+      .start-btn > a {
+        color: #fff;
+        display: block;
+        height: 100%;
+        line-height: 30px;
+        text-align: center;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="map"></div>
+    <script src="https://webapi.amap.com/maps?v=2.0&key=1d040ef6a234a7068493fb84e4d8875a"></script>
+    <script src="https://webapi.amap.com/loca?v=2.0.0&key=1d040ef6a234a7068493fb84e4d8875a"></script>
+    <script>
+      var map = new AMap.Map('map', {
+        viewMode: '3D',
+        zoom: 11.8,
+        center: [117.817574, 28.67978],
+        mapStyle: 'amap://styles/45311ae996a8bea0da10ad5151f72979',
+        showBuildingBlock: false,
+        showLabel: true,
+      })
+
+      var loca = (window.loca = new Loca.Container({
+        map,
+      }))
+
+      // loca.ambLight = {
+      //     intensity: 2.2,
+      //     color: '#babedc',
+      // };
+      // loca.dirLight = {
+      //     intensity: 0.46,
+      //     color: '#d4d4d4',
+      //     target: [0, 0, 0],
+      //     position: [0, -1, 1],
+      // };
+      // loca.pointLight = {
+      //     color: 'rgb(15,19,40)',
+      //     position: [121.5043258, 31.2392241, 2600],
+      //     intensity: 25,
+      //     // 距离表示从光源到光照强度为 0 的位置，0 就是光不会消失。
+      //     distance: 3900,
+      // };
+      var geo = new Loca.GeoJSONSource({
+        url: 'https://a.amap.com/Loca/static/loca-v2/demos/mock_data/sh_building_center.json',
+      })
+
+      var pl = (window.pl = new Loca.PolygonLayer({
+        zIndex: 120,
+        shininess: 10,
+        hasSide: true,
+        cullface: 'back',
+        depth: true,
+      }))
+
+      pl.setSource(geo)
+      pl.setStyle({
+        topColor: '#111',
+        height: function (index, feature) {
+          return feature.properties.h
+        },
+        textureSize: [1000, 820],
+        texture: 'https://a.amap.com/Loca/static/loca-v2/demos/images/windows.jpg',
+      })
+      pl.setLoca(loca)
+
+      var dat = new Loca.Dat()
+      dat.addLight(loca.ambLight, loca, '环境光')
+      dat.addLight(loca.dirLight, loca, '平行光')
+      dat.addLight(loca.pointLight, loca, '点光')
+      dat.addLayer(pl, '楼块')
+
+      map.on('complete', function () {
+        loca.animate.start()
+        // document.querySelector('.start-btn').addEventListener('click', function () {
+        setTimeout(animate, 2000)
+      })
+
+      function animate() {
+        var speed = 1
+        // 镜头动画
+        map.setZoom(11.8, true)
+        map.setPitch(0, true)
+        map.setCenter([117.817574, 28.67978], true)
+        map.setRotation(1, true)
+        pl.hide(1000)
+
+        // 下钻
+        loca.viewControl.addAnimates([
+          {
+            pitch: {
+              value: 0,
+              control: [
+                [0, 20],
+                [1, 0],
+              ],
+              timing: [0, 0, 0.8, 1],
+              duration: 3000 / speed,
+            },
+            zoom: {
+              value: 15.9,
+              control: [
+                [0, 12.8],
+                [1, 15.9],
+              ],
+              timing: [0, 0, 0.8, 1],
+              duration: 3000 / speed,
+            },
+            rotation: {
+              value: -20,
+              control: [
+                [0, 20],
+                [1, -20],
+              ],
+              timing: [0, 0, 0.8, 1],
+              duration: 2000 / speed,
+            },
+          },
+        ])
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Columns with Slide-Up Effect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('img/back2.jpg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            width: 100vw;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* 4 列布局 */
+            gap: 20px;
+            /* 列之间的间距 */
+            padding: 20px;
+            width: 90%;
+            height: 60vh;
+            /* 使容器充满视口高度 */
+            position: relative;
+            top: 60px;
+        }
+
+        .card-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff22;
+        }
+
+        .card-wrapper4 {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: radial-gradient(circle, #83b3f7, #ffffff);
+            ;
+
+        }
+
+
+        .card-content {
+            position: absolute;
+            bottom: -100%;
+            /* 初始状态隐藏在容器下方 */
+            width: 100%;
+            height: 100%;
+            background: white;
+            transition: bottom 0.5s ease;
+            /* 动画过渡效果 */
+        }
+
+        .card-wrapper:hover .card-content {
+            bottom: 0;
+            /* 鼠标悬停时滑上来 */
+        }
+
+        .card-wrapper4:hover .card-content {
+            bottom: 0;
+            /* 鼠标悬停时滑上来 */
+        }
+
+
+        .card-image {
+            width: 100%;
+            height: auto;
+        }
+
+        .card-text {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.5em;
+            margin: 0 0 10px;
+        }
+
+        .card-description {
+            font-size: 1em;
+            color: #555;
+            position: relative;
+            top: 30px;
+        }
+
+        .card-description1 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #555;
+            position: relative;
+            top: 100px;
+
+        }
+
+        /** 媒体查询： 针对电脑*/
+        @media (min-width: 1024px) {}
+
+        .text {
+            justify-self: center;
+            align-self: center;
+            font-size: 2rem;
+            font-weight: bold;
+
+        }
+
+        .text4 {
+            justify-self: center;
+            font-size: 80px;
+            font-weight: bold;
+            color: rgb(247, 243, 243);
+            position: relative;
+            top: 55px;
+            left: 20px;
+        }
+
+        .navigation-container {
+            top: -3em;
+            left: calc(50% - 10em);
+            position: absolute;
+            height: 4em;
+            align-content: center;
+            padding: 0.3em 0.5em;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .navigation-container:hover {
+            top: 0;
+
+            & .navigation {
+                top: 0;
+            }
+
+            &.bar {
+                display: none;
+            }
+        }
+
+        .navigation {
+            transition: all 0.5s ease-in-out;
+            display: flex;
+            background-color: rgb(205, 225, 255);
+            padding: 0 2em;
+            border-radius: 2em;
+            justify-content: space-around;
+            align-items: center;
+            height: 100%;
+            position: relative;
+            top: -2em;
+            gap: 2em;
+        }
+
+        .navigation-item {
+            font-weight: bold;
+            font-size: 1.5em;
+
+            & .link {
+                border-radius: 0.5em;
+                font-family: 'MaoKenZhuYuan';
+
+                &:hover {
+                    background-color: transparent;
+                }
+            }
+        }
+
+        .bar {
+            height: 0.2em;
+            width: 8em;
+            background-color: white;
+            left: calc(50% - 4em);
+            transition: all 0.5s ease-in-out;
+            position: relative;
+        }
+
+        .back {
+            position: absolute;
+            justify-self: center;
+            left: 39%;
+            top: 750px;
+            padding: 45px;
+            width: 300px;
+            border-radius: 10px;
+            background-color: rgba(216, 241, 255, 0.987);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 10px rgba(144, 143, 143, 0.919);
+            border: none;
+            outline: none;
+        }
+
+        .back a {
+            color: rgb(109, 166, 247);
+            text-decoration: none;
+            font-size: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="navigation-container">
+            <div class="navigation">
+                <div class="navigation-item">
+                    <router-link to="/" class="link">Home</router-link>
+                </div>
+
+                <div class="navigation-item">
+                    <router-link to="/about" class="link">About</router-link>
+                </div>
+
+                <div class="navigation-item">
+                    <router-link to="/music" class="link">Cure</router-link>
+                </div>
+            </div>
+            <div class="bar"></div>
+        </div>
+    </div>
+    <div class="container">
+        <!-- 卡片 1 -->
+        <div class="card-wrapper">
+            <p class="text">昨天</p>
+            <div class="card-content">
+                <div class="card-text">
+                    <h3 class="card-title">Yesterday</h3>
+                    <p class="card-description">
+                        昨天你心情不太好，可能是生活里的压力、人际关系的小摩擦，或是遇到了一些不顺心的事。这些负面情绪或许源于未达成的目标、突如其来的难题，也可能是过往经历中的一些痛点被触及。别担心，情绪有起有伏很正常，咱们一起梳理梳理，看看怎么让心情重新“放晴”！
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- 卡片 2 -->
+        <div class="card-wrapper">
+            <p class="text">前天</p>
+            <div class="card-content">
+                <div class="card-text">
+                    <h3 class="card-title">The day before yesterday</h3>
+                    <p class="card-description">
+                        前天你处于积极乐观的情绪状态中。这种良好的情绪状态可能使你在处理各种事务时更具活力和耐心，对周围的人和事也可能持有更包容和友善的态度。良好的情绪或许让你在人际交往中更加主动热情，与他人的互动更加顺畅和谐，获得了积极的反馈，从而进一步巩固了良好的情绪。在工作或学习方面，积极情绪可能提升了你的专注度和创造力，让你更高效地完成任务，获得成就感，进而增强了自我肯定，对情绪也起到了正向的作用。
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- 卡片 3 -->
+        <div class="card-wrapper">
+            <p class="text">一个月内</p>
+            <div class="card-content">
+                <div class="card-text">
+                    <h3 class="card-title">With a month</h3>
+                    <p class="card-description">
+                        在过去的一个月里，你的情绪总体呈现出较为平稳的态势。大部分时间里，你能够保持相对稳定的情绪状态，没有出现明显的情绪波动。然而，在这一个月中，有偶尔几天你出现了情绪低落的情况。希望未来你不仅有幸运还有快乐哦！
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- 卡片 4 -->
+        <div class="card-wrapper4">
+            <p class="text4">明天见！</p>
+            <div class="card-content">
+                <div class="card-text">
+                    <h3 class="card-title">See you tomorrow</h3>
+                    <p class="card-description1">明天会有新的阳光，新的可能，和新的自己！</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="back">
+        <a href="http://localhost:5173/">Back</a>
+
+    </button>
+    <script setup lang="ts"></script>
+
+</body>
+
+</html>

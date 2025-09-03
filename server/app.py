@@ -3,6 +3,7 @@ from flask_login import LoginManager
 from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 import json, enum, random
+from flask import render_template, redirect, url_for, request
 
 app = Flask(__name__)
 
@@ -44,6 +45,20 @@ class Feeling(db.Model):
     description = db.Column(db.String(256))
     tag = db.Column(db.String(64))
 
+
+
+class Letter(db.Model):
+    __tablename__ = "letter"
+    id = db.Column(db.Integer, primary_key=True)
+    content = db.Column(db.String)
+
+    def toDict(self):
+        return {
+            "id": self.id,
+            "content": self.content
+        }
+    
+
 class User(db.Model):
     __tablename__ = "user"
     id = db.Column(db.Integer, primary_key=True)
@@ -51,12 +66,56 @@ class User(db.Model):
     password = db.Column(db.String(64))
     email = db.Column(db.String(64))
     phone = db.Column(db.String(64))
-    avatar = db.Column(db.String(64))
+    letter = db.relationship("Letter", backref="user", lazy=True)
 
+    def __repr__(self):
+        return "<User %r>" % self.name
+    
+    def check_password(self, password):
+        return self.password == password
+    
+    def toDict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "password": self.password,
+            "email": self.email,
+            "phone": self.phone,
+            "avatar": self.avatar,
+            "letter": [letter.toDict() for letter in self.letter]
+        }
+    
+
+    @staticmethod
+    def create_user(name, password, email, phone):
+        user = User(name=name, password=password, email=email, phone=phone)
+        db.session.add(user)
+        db.session.commit()
+
+    def create_letter(self, content):
+        letter = Letter(content=content, user_id=self.id)
+        db.session.add(letter)
+        db.session.commit()
+        return letter
+    
+    def get_letters(self):
+        return Letter.query.filter_by(user_id=self.id).all()
+    
+    def delete_letter(self, letter_id):
+        letter = Letter.query.get(letter_id)
+        if letter.user_id == self.id:
+            db.session.delete(letter)
+            db.session.commit()
+            return True
+        else:
+            return False
 @music.route("/get_info")
 def getMusicInfo():
     with open("../public/music/music-info.json", "r", encoding="utf-8") as f:
         return json.loads(f.read())
+@app.route("/map")
+def map():  
+    return render_template("test.html")
 
 
 @feeling.route("/get_info")

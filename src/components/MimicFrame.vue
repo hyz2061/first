@@ -1,6 +1,4 @@
 <template>
-  <!-- <video src="/weather_background/raining.mp4"></video> -->
-
   <div class="mimic-frame-container">
     <div class="emotion">
       <div class="emotion-bar">
@@ -14,7 +12,7 @@
     </div>
 
     <div class="mimic-frame">
-      <slot name="view"> </slot>
+      <RouterView />
       <svg
         t="1746613110667"
         class="icon-switch"
@@ -148,18 +146,14 @@
 <script setup lang="ts">
 import axios from 'axios'
 import { ref } from 'vue'
+import { RouterView } from 'vue-router'
+import { useRouter } from 'vue-router'
+import { onMounted } from 'vue'
 
-/**
- * {
-            # 心率, 血氧, 压力, 元气, 压力等级
-            "心率": 0,
-            "血氧": 0,
-            "压力": 27,
-            "元气": 0,
-            "压力等级": PressureLevel.MIDDLE.value,
-            "emoji": FeelingEmoji.FINE.value
-        },
- */
+const views = [{ name: 'home' }, { name: 'music' }, { name: 'letter' }]
+
+const router = useRouter()
+
 interface Feeling {
   heartRate: number
   bloodOxygen: number
@@ -170,13 +164,19 @@ interface Feeling {
 }
 
 const feeling = ref<Feeling>({
-  heartRate: 0,
-  bloodOxygen: 0,
-  pressure: 0,
-  feeling: 0,
-  pressureLevel: 1,
-  emoji: '🥰',
+  heartRate: 90,
+  bloodOxygen: 95,
+  pressure: 33,
+  feeling: 93,
+  pressureLevel: 2,
+  emoji: '😅',
 })
+
+// onMounted(() => {
+//   if (feeling.value.pressure > 70) router.push({ path: '/mimic/map' })
+//   else router.push({ path: '/mimic/music' })
+// })
+
 axios
   .get('http://localhost:9999/api/feeling/get_info')
   .then((res) => res.data.data)
@@ -185,15 +185,11 @@ axios
     console.log('心情', data)
   })
   .catch((err) => console.log('心情获取失败', err))
-
-// function getPersentage(value: number, max: number) {
-//   return (value / max) * 100
-// }
 </script>
 
 <style scoped>
 .mimic-frame-container {
-  background-color: #e1f0ff22;
+  background-color: #ffffff47;
   transition: all 0.5s ease-out;
   &:hover {
     box-shadow: 0.5em 0.5em 0.5em 0em #00000044;
@@ -215,7 +211,7 @@ axios
 .emotion-bar {
   width: 2em;
   height: 80%;
-  background-image: linear-gradient(to top, skyblue, lightgreen, yellow, deeppink);
+  background-image: linear-gradient(to top, skyblue, lightgreen, yellow, rgb(255, 20, 63));
   border-radius: 0.8em;
   margin-bottom: 2em;
 }

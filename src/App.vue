@@ -1,14 +1,15 @@
 <template>
+  <Navigation />
   <div class="app-wrapper">
     <div class="animate-wrapper">
       <div class="happy" v-if="current === 'upset'">
-        <!-- <div class="cloud" style="left: 70vw; top: 1vh"></div>
+        <div class="cloud" style="left: 70vw; top: 1vh"></div>
         <div class="cloud" style="left: 20vw; top: -1vh; height: 15em; width: 15em"></div>
         <div class="cloud" style="left: 0vw; top: -15vh"></div>
         <div class="cloud" style="left: 40vw; top: -12vh"></div>
         <div class="cloud" style="left: 60vw; top: 10vh"></div>
-        <div class="cloud" style="left: 30vw; top: 12vh; height: 15em; width: 15em"></div> -->
-        <!-- <div
+        <div class="cloud" style="left: 30vw; top: 12vh; height: 15em; width: 15em"></div>
+        <div
           class="cloud"
           style="
             left: 20vw;
@@ -27,23 +28,24 @@
             transform: rotate(45deg);
             filter: brightness(0.7);
           "
-        ></div> -->
+        ></div>
       </div>
     </div>
-    <MimicFrame>
-      <template #view>
-        <MusicView />
-      </template>
-    </MimicFrame>
+    <RouterView />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import MimicFrame from './components/MimicFrame.vue'
-import MusicView from './components/MusicView.vue'
+
+import Navigation from './components/NavigationView.vue'
 
 const current = ref('upset')
+
+import { RouterView } from 'vue-router'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 // 获取随机数
 </script>
@@ -56,6 +58,7 @@ const current = ref('upset')
   justify-self: center;
   align-content: center;
   justify-items: center;
+  /* background-color: red; */
 }
 
 .cloud {
@@ -68,14 +71,14 @@ const current = ref('upset')
   background-image: url('weather_background/cloud1.png');
   background-repeat: no-repeat;
   z-index: -1;
-  animation: cloud-animation 100s ease-out forwards;
-  filter: blur(2px);
-
-  /* background-color: red; */
+  animation: cloud-animation 100s ease-out infinite;
 }
 @keyframes cloud-animation {
+  0% {
+    transform: translateX(0);
+  }
   100% {
-    transform: translateX(50vw);
+    transform: translateX(200vw);
   }
 }
 </style>
